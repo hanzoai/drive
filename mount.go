@@ -9,13 +9,13 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/hanzoai/cloud"
+	"hanzo.ai/cloud"
 	"github.com/hanzoai/sqlite3/hanzovfs"
-	"github.com/hanzoai/vfs/pkg/backend"
-	_ "github.com/hanzoai/vfs/pkg/backend/file"
-	_ "github.com/hanzoai/vfs/pkg/backend/s3"
-	"github.com/hanzoai/zip"
-	"github.com/luxfi/age"
+	"hanzo.ai/vfs/pkg/backend"
+	_ "hanzo.ai/vfs/pkg/backend/file"
+	_ "hanzo.ai/vfs/pkg/backend/s3"
+	"zap-proto.io/zip"
+	"lux.network/age"
 )
 
 func init() { cloud.Register("drive", 120, Mount) }
@@ -48,16 +48,16 @@ func Mount(app any, deps cloud.Deps) error {
 	})
 	svc := &service{be: be, ownerName: "owner", owner: id, ownerR: rcpt, stores: map[string]*Store{}}
 
-	a.Get("/v1/drive/health", func(c *zip.Ctx) error {
+	a.Raw("GET", "/v1/drive/health", func(c *zip.Ctx) error {
 		return c.JSON(200, map[string]string{"service": "drive", "status": "ok"})
 	})
-	a.Get("/v1/drive/nodes", svc.list)            // ?org=&parent=
-	a.Post("/v1/drive/folders", svc.mkdir)        // ?org=&parent=&name=
-	a.Post("/v1/drive/files", svc.upload)         // ?org=&parent=&name= ; body=content
-	a.Get("/v1/drive/files/:id", svc.download)    // ?org=
-	a.Post("/v1/drive/shares", svc.share)         // ?org=&id=&recipient=&name=&role=
-	a.Get("/v1/drive/audit", svc.audit)           // ?org= — tamper-evident trail (SOC2)
-	a.Get("/v1/drive/admin/access-review", svc.accessReview) // ?org= — CSV evidence (SOC2 CC6.2/6.3)
+	a.Raw("GET", "/v1/drive/nodes", svc.list)            // ?org=&parent=
+	a.Raw("POST", "/v1/drive/folders", svc.mkdir)        // ?org=&parent=&name=
+	a.Raw("POST", "/v1/drive/files", svc.upload)         // ?org=&parent=&name= ; body=content
+	a.Raw("GET", "/v1/drive/files/:id", svc.download)    // ?org=
+	a.Raw("POST", "/v1/drive/shares", svc.share)         // ?org=&id=&recipient=&name=&role=
+	a.Raw("GET", "/v1/drive/audit", svc.audit)           // ?org= — tamper-evident trail (SOC2)
+	a.Raw("GET", "/v1/drive/admin/access-review", svc.accessReview) // ?org= — CSV evidence (SOC2 CC6.2/6.3)
 	deps.Logger.Info("drive mounted", "routes", "/v1/drive/*", "backend", beURL)
 	return nil
 }

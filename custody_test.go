@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/hanzoai/drive"
-	"github.com/luxfi/age"
+	"lux.network/age"
 )
 
 func idStr(t *testing.T, id age.Identity) string {

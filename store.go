@@ -17,8 +17,8 @@ import (
 	"time"
 
 	"github.com/hanzoai/sqlite3"
-	"github.com/hanzoai/vfs/pkg/backend"
-	"github.com/luxfi/age"
+	"hanzo.ai/vfs/pkg/backend"
+	"lux.network/age"
 	"golang.org/x/crypto/chacha20poly1305"
 )
 
@@ -150,7 +150,7 @@ func (s *Store) Download(ctx context.Context, nodeID, recipient string, as age.I
 	if err != nil {
 		return nil, err
 	}
-	sealed, err := s.content.Get(ctx, ckey)
+	sealed, _, err := s.content.Get(ctx, ckey, 1<<30)
 	if err != nil {
 		return nil, err
 	}
