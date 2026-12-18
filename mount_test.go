@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/hanzoai/cloud"
+	"hanzo.ai/cloud"
 	"github.com/hanzoai/drive"
 	_ "github.com/hanzoai/sqlite3/embed"
-	"github.com/hanzoai/zip"
-	"github.com/luxfi/age"
-	luxlog "github.com/luxfi/log"
+	"zap-proto.io/zip"
+	"lux.network/age"
+	luxlog "lux.network/log"
 )
 
 func TestDriveMountAPI(t *testing.T) {

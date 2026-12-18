@@ -7,9 +7,9 @@ import (
 
 	"github.com/hanzoai/drive"
 	_ "github.com/hanzoai/sqlite3/embed"
-	"github.com/hanzoai/vfs/pkg/backend"
-	_ "github.com/hanzoai/vfs/pkg/backend/file"
-	"github.com/luxfi/age"
+	"hanzo.ai/vfs/pkg/backend"
+	_ "hanzo.ai/vfs/pkg/backend/file"
+	"lux.network/age"
 )
 
 func TestAuditTamperEvident(t *testing.T) {

@@ -20,8 +20,8 @@ import (
 	"io"
 	"os"
 
-	"github.com/luxfi/age"
-	"github.com/luxfi/hsm"
+	"lux.network/age"
+	"lux.network/hsm"
 	"golang.org/x/crypto/chacha20poly1305"
 	"golang.org/x/crypto/hkdf"
 	"golang.org/x/crypto/sha3"
